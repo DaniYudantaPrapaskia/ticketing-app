@@ -6,11 +6,19 @@ use App\Http\Controllers\Admin\EventController;
 use App\Http\Controllers\Admin\HistoriesController;
 use App\Http\Controllers\Admin\TiketController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\User\HomeController as UserHomeController;
+use App\Http\Controllers\User\EventController as UserEventController;
+use App\Http\Controllers\User\OrderController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+//Home Pages
+Route::get('/', [UserHomeController::class, 'index'])->name('home');
+Route::get('/events/{event}', action: [UserEventController::class, 'show'])->name('events.show');
+
+
+Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+Route::get('/orders/{order}', [OrderController::class, 'show'])->name('orders.show');
+Route::post('/orders', [OrderController::class, 'store'])->name('orders.store');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -27,8 +35,9 @@ Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('categories', CategoryController::class);
     Route::resource('events', EventController::class);
-    Route::resource('tickets', TiketController::class);
+    Route::resource('ticket', TiketController::class);
     Route::get('/histories', [HistoriesController::class, 'index'])->name('histories.index');
     Route::get('/histories/{id}', [HistoriesController::class, 'show'])->name('histories.show');
+    Route::get('/ticket', [TiketController::class, 'index'])->name('ticket.index');
 });
 require __DIR__ . '/auth.php';
